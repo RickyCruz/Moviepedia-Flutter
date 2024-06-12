@@ -4,6 +4,7 @@ import 'package:moviepedia/presentation/providers/movies/movies_carousel_provide
 import 'package:moviepedia/presentation/providers/movies/movies_providers.dart';
 import 'package:moviepedia/presentation/widgets/movies/movie_carousel.dart';
 import 'package:moviepedia/presentation/widgets/shared/custom_app_bar.dart';
+import 'package:moviepedia/presentation/widgets/shared/custom_bottom_navigation_bar.dart';
 
 class HomeScreen extends StatelessWidget {
   static const name = 'home-screen';
@@ -13,9 +14,9 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-        body: Center(
-      child: _HomeView(),
-    ));
+      body: _HomeView(),
+      bottomNavigationBar: CustomBottomNavigationBar(),
+    );
   }
 }
 
