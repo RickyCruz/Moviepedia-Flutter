@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:moviepedia/presentation/providers/movies/movies_carousel_provider.dart';
 import 'package:moviepedia/presentation/providers/movies/movies_providers.dart';
 import 'package:moviepedia/presentation/widgets/movies/movie_carousel.dart';
 import 'package:moviepedia/presentation/widgets/shared/custom_app_bar.dart';
@@ -35,12 +36,12 @@ class _HomeViewState extends ConsumerState<_HomeView> {
 
   @override
   Widget build(BuildContext context) {
-    final nowPlayingMovies = ref.watch(nowPlayingMoviesProvider);
+    final carouselMovies = ref.watch(moviesCarouselProvider);
 
     return Column(
       children: [
         const CustomAppBar(),
-        MovieCarousel(movies: nowPlayingMovies),
+        MovieCarousel(movies: carouselMovies),
       ],
     );
   }
