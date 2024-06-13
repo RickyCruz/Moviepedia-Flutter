@@ -44,8 +44,19 @@ class _HomeViewState extends ConsumerState<_HomeView> {
     return Column(
       children: [
         const CustomAppBar(),
-        MovieCarousel(movies: carouselMovies),
-        MovieHorizontalListView(movies: nowPlayingMovies, title: 'En cines', subTitle: 'Lunes 20',),
+
+        MovieCarousel(
+          movies: carouselMovies
+        ),
+
+        MovieHorizontalListView(
+          movies: nowPlayingMovies,
+          title: 'En cines',
+          subTitle: 'Lunes 20',
+          loadNextPage: () {
+            ref.read(nowPlayingMoviesProvider.notifier).loadNextPage();
+          }
+        ),
       ],
     );
   }

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:moviepedia/config/helpers/human_formats.dart';
 import 'package:moviepedia/domain/entities/movie.dart';
 
-class MovieHorizontalListView extends StatelessWidget {
+class MovieHorizontalListView extends StatefulWidget {
   final List<Movie> movies;
   final String? title;
   final String? subTitle;
@@ -18,21 +18,51 @@ class MovieHorizontalListView extends StatelessWidget {
   });
 
   @override
+  State<MovieHorizontalListView> createState() => _MovieHorizontalListViewState();
+}
+
+class _MovieHorizontalListViewState extends State<MovieHorizontalListView> {
+  final scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    scrollController.addListener(() {
+      if (widget.loadNextPage == null) return;
+
+      if (isNearToEndOf(scrollController)) {
+        widget.loadNextPage!();
+      }
+    });
+  }
+
+  bool isNearToEndOf(ScrollController scroll) {
+    return scroll.position.pixels + 200 >= scroll.position.maxScrollExtent;
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 350,
       child: Column(
         children: [
-          if (title != null || subTitle != null)
-            _Header(title: title, subTitle: subTitle),
+          if (widget.title != null || widget.subTitle != null)
+            _Header(title: widget.title, subTitle: widget.subTitle),
 
           Expanded(
             child: ListView.builder(
+              controller: scrollController,
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
-              itemCount: movies.length,
+              itemCount: widget.movies.length,
               itemBuilder: (context, index) {
-                return _Slide(movie: movies[index]);
+                return _Slide(movie: widget.movies[index]);
               }
             ),
           )
@@ -103,6 +133,7 @@ class _Slide extends StatelessWidget {
                       )
                     );
                   }
+
                   return FadeInRight(child: child);
                 },
               ),
