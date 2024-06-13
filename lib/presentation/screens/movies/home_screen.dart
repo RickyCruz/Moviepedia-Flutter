@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:moviepedia/presentation/providers/movies/movies_carousel_provider.dart';
 import 'package:moviepedia/presentation/providers/movies/movies_providers.dart';
 import 'package:moviepedia/presentation/widgets/movies/movie_carousel.dart';
+import 'package:moviepedia/presentation/widgets/movies/movie_horizontal_list_view.dart';
 import 'package:moviepedia/presentation/widgets/shared/custom_app_bar.dart';
 import 'package:moviepedia/presentation/widgets/shared/custom_bottom_navigation_bar.dart';
 
@@ -38,11 +39,13 @@ class _HomeViewState extends ConsumerState<_HomeView> {
   @override
   Widget build(BuildContext context) {
     final carouselMovies = ref.watch(moviesCarouselProvider);
+    final nowPlayingMovies = ref.watch(nowPlayingMoviesProvider);
 
     return Column(
       children: [
         const CustomAppBar(),
         MovieCarousel(movies: carouselMovies),
+        MovieHorizontalListView(movies: nowPlayingMovies, title: 'En cines', subTitle: 'Lunes 20',),
       ],
     );
   }
