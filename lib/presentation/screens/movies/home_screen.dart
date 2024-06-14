@@ -6,6 +6,7 @@ import 'package:moviepedia/presentation/widgets/movies/movie_carousel.dart';
 import 'package:moviepedia/presentation/widgets/movies/movie_horizontal_list_view.dart';
 import 'package:moviepedia/presentation/widgets/shared/custom_app_bar.dart';
 import 'package:moviepedia/presentation/widgets/shared/custom_bottom_navigation_bar.dart';
+import 'package:moviepedia/presentation/widgets/shared/full_screen_loader.dart';
 
 class HomeScreen extends StatelessWidget {
   static const name = 'home-screen';
@@ -46,6 +47,8 @@ class _HomeViewState extends ConsumerState<_HomeView> {
     final popularMovies = ref.watch(popularMoviesProvider);
     final upcomingMovies = ref.watch(upcomingMoviesProvider);
     final topRatedMovies = ref.watch(topRatedMoviesProvider);
+
+    return const FullScreenLoader();
 
     return CustomScrollView(
       slivers: [
