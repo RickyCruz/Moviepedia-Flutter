@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:moviepedia/domain/entities/movie.dart';
@@ -81,8 +82,8 @@ class _CustomSliverAppBar extends StatelessWidget {
                 movie.posterPath,
                 fit: BoxFit.cover,
                 loadingBuilder: (context, child, loadingProgress) {
-                  if ( loadingProgress != null ) return const SizedBox();
-                  return child;
+                  if (loadingProgress != null) return const SizedBox();
+                  return FadeIn(child: child);
                 },
               ),
             ),
@@ -223,7 +224,7 @@ class _ActorsByMovie extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Actor Photo
-                Container(
+                FadeInRight(
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(20),
                     child: Image.network(
