@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:moviepedia/presentation/delegates/search_movie_delegate.dart';
+import 'package:moviepedia/presentation/providers/movies/movies_repository_provider.dart';
 
-class CustomAppBar extends StatelessWidget {
+class CustomAppBar extends ConsumerWidget {
   const CustomAppBar({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final colors = Theme.of(context).colorScheme;
 
     return SafeArea(
@@ -24,7 +26,12 @@ class CustomAppBar extends StatelessWidget {
 
               IconButton(
                 onPressed: () {
-                  showSearch(context: context, delegate: SearchMovieDelegate());
+                  showSearch(
+                    context: context,
+                    delegate: SearchMovieDelegate(
+                      searchMovies: ref.read(movieRepositoryProvider).searchMovies
+                    )
+                  );
                 },
                 icon: const Icon(Icons.search)
               ),
