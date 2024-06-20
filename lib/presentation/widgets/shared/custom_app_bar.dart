@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:moviepedia/domain/entities/movie.dart';
 import 'package:moviepedia/presentation/delegates/search_movie_delegate.dart';
 import 'package:moviepedia/presentation/providers/movies/movies_repository_provider.dart';
 
@@ -26,12 +28,15 @@ class CustomAppBar extends ConsumerWidget {
 
               IconButton(
                 onPressed: () {
-                  showSearch(
+                  showSearch<Movie?>(
                     context: context,
                     delegate: SearchMovieDelegate(
                       searchMovies: ref.read(movieRepositoryProvider).searchMovies
                     )
-                  );
+                  ).then((movie) {
+                    if (movie == null) return;
+                    context.push('/movie/${movie.id}');
+                  });
                 },
                 icon: const Icon(Icons.search)
               ),
