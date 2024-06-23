@@ -1,0 +1,7 @@
+import 'package:moviepedia/domain/entities/movie.dart';
+
+abstract class FavouritesDatasource {
+  Future<void> toggleFavorite(Movie movie);
+  Future<bool> isMovieFavorite(int movieId);
+  Future<List<Movie>> loadFavoritesMovies({ int limit = 10, offset = 0 });
+}
