@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:moviepedia/domain/entities/movie.dart';
 import 'package:moviepedia/presentation/providers/actors/actors_by_movie_provider.dart';
 import 'package:moviepedia/presentation/providers/favourites/favourites_provider.dart';
+import 'package:moviepedia/presentation/providers/favourites/is_favourite_provider.dart';
 import 'package:moviepedia/presentation/providers/movies/movie_info_provider.dart';
 import 'package:moviepedia/presentation/widgets/shared/custom_gradient.dart';
 
@@ -66,6 +67,8 @@ class _CustomSliverAppBar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final size = MediaQuery.of(context).size;
 
+    final isFavouriteFuture = ref.watch(isFavouriteProvider(movie.id));
+
     return SliverAppBar(
       backgroundColor: Colors.black,
       expandedHeight: size.height * 0.7,
@@ -74,8 +77,16 @@ class _CustomSliverAppBar extends ConsumerWidget {
         IconButton(
           onPressed: () {
             ref.watch(favouritesRepositoryProvider).toggleFavorite(movie);
+            ref.invalidate(isFavouriteProvider(movie.id));
           },
-          icon: const Icon(Icons.favorite_border),
+          icon: isFavouriteFuture.when(
+            data: (isFavourite) => isFavourite
+              ? const Icon(Icons.favorite_rounded, color: Colors.red)
+              : const Icon(Icons.favorite_border_outlined),
+            error: (_, __) => const Icon(Icons.favorite_border_outlined),
+            loading: () => const CircularProgressIndicator(strokeWidth: 2)
+          ),
+          //const Icon(Icons.favorite_border),
         )
       ],
       flexibleSpace: FlexibleSpaceBar(
