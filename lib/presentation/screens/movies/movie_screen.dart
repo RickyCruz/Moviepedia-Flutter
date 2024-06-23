@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:moviepedia/domain/entities/movie.dart';
 import 'package:moviepedia/presentation/providers/actors/actors_by_movie_provider.dart';
-import 'package:moviepedia/presentation/providers/favourites/favourites_provider.dart';
+import 'package:moviepedia/presentation/providers/favourites/favourites_repository_provider.dart';
 import 'package:moviepedia/presentation/providers/favourites/is_favourite_provider.dart';
 import 'package:moviepedia/presentation/providers/movies/movie_info_provider.dart';
 import 'package:moviepedia/presentation/widgets/shared/custom_gradient.dart';
