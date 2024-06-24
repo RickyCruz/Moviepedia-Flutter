@@ -19,7 +19,7 @@ class StorageMoviesNotifier extends StateNotifier<Map<int, Movie>> {
     required this.favouritesRepository
   }): super({});
 
-  Future<void> loadNextPage() async {
+  Future<List<Movie>> loadNextPage() async {
     final movies = await favouritesRepository.loadFavoritesMovies(offset: page * 10);
     page++;
 
@@ -30,5 +30,7 @@ class StorageMoviesNotifier extends StateNotifier<Map<int, Movie>> {
     }
 
     state = { ...state, ...tempMovies };
+
+    return movies;
   }
 }
