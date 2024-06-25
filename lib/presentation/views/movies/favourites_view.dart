@@ -45,7 +45,7 @@ class FavouritesViewState extends ConsumerState<FavouritesView> {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            Icon(Icons.favorite_outline_sharp, size: 60, color: colors.primary),
+            Icon(Icons.heart_broken_outlined, size: 60, color: colors.primary),
 
             Text(
               'Ohhh no!!',
@@ -54,7 +54,7 @@ class FavouritesViewState extends ConsumerState<FavouritesView> {
 
             const Text(
               'No tienes películas favoritas',
-              style: TextStyle(fontSize: 20, color: Colors.black45)
+              style: TextStyle(fontSize: 20)
             ),
 
             const SizedBox(height: 20),
