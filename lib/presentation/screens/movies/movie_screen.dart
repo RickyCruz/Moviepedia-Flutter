@@ -1,5 +1,6 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:moviepedia/domain/entities/movie.dart';
 import 'package:moviepedia/presentation/providers/actors/actors_by_movie_provider.dart';
@@ -66,6 +67,7 @@ class _CustomSliverAppBar extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final size = MediaQuery.of(context).size;
+    final scaffoldBkgColor = Theme.of(context).scaffoldBackgroundColor;
 
     final isFavouriteFuture = ref.watch(isFavouriteProvider(movie.id));
 
@@ -109,32 +111,35 @@ class _CustomSliverAppBar extends ConsumerWidget {
               ),
             ),
 
-            const CustomGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              stops: [0.7, 1.0],
-              colors: [
-                Colors.transparent,
-                Colors.black87
-              ]
-            ),
-
-            const CustomGradient(
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-              stops: [0.0, 0.3],
-              colors: [
-                Colors.black54,
-                Colors.transparent
-              ]
-            ),
-
+            // Back arrow gradient
             const CustomGradient(
               begin: Alignment.topLeft,
               stops: [0.0, 0.3],
               colors: [
                 Colors.black87,
                 Colors.transparent,
+              ]
+            ),
+
+            // Favourite icon gradient
+            const CustomGradient(
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+              stops: [0.0, 0.3],
+              colors: [
+                Colors.black54,
+                Colors.transparent,
+              ]
+            ),
+
+            // Bottom gradient
+            CustomGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              stops: const [0.7, 1.0],
+              colors: [
+                Colors.transparent,
+                scaffoldBkgColor,
               ]
             ),
           ],
