@@ -85,7 +85,7 @@ class _Header extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.only(top: 10),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
+      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
       child: Row(children: [
         if (title != null) Text(title!, style: titleStyle),
 
