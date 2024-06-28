@@ -145,10 +145,7 @@ class _Slide extends StatelessWidget {
           ),
 
           // Rating
-          MovieRating(
-            voteAverage: movie.voteAverage,
-            popularity: movie.popularity
-          ),
+          MovieRating(voteAverage: movie.voteAverage),
         ],
       ),
     );

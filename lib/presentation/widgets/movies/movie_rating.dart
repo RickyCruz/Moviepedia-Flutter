@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:moviepedia/config/helpers/human_formats.dart';
 
 class MovieRating extends StatelessWidget {
   final double voteAverage;
-  final double popularity;
 
   const MovieRating({
     super.key,
     required this.voteAverage,
-    required this.popularity
   });
 
   @override
@@ -26,11 +23,6 @@ class MovieRating extends StatelessWidget {
             style: textStyles.bodyMedium?.copyWith(
               color: Colors.yellow.shade800
             )
-          ),
-          const Spacer(),
-          Text(
-            HumanFormats.number(popularity),
-            style: textStyles.bodySmall
           ),
         ],
       ),
