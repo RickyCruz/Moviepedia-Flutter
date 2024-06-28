@@ -89,16 +89,19 @@ class _CustomSliverAppBar extends ConsumerWidget {
             error: (_, __) => const Icon(Icons.favorite_border_outlined),
             loading: () => const CircularProgressIndicator(strokeWidth: 2)
           ),
-          //const Icon(Icons.favorite_border),
         )
       ],
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        // title: Text(
-        //   movie.title,
-        //   style: const TextStyle(fontSize: 20),
-        //   textAlign: TextAlign.start,
-        // ),
+        titlePadding: const EdgeInsets.only(bottom: 0),
+        title: CustomGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          stops: const[0,7, 1.0],
+          colors: [
+            Colors.transparent,
+            scaffoldBkgColor,
+          ],
+        ),
         background: Stack(
           children: [
             SizedBox.expand(
@@ -243,7 +246,9 @@ class _Genres extends StatelessWidget {
             margin: const EdgeInsets.only( right: 10),
             child: Chip(
               label: Text(gender),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20)
+              ),
             ),
           ))
         ],
