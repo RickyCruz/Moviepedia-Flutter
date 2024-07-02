@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:moviepedia/config/helpers/human_formats.dart';
 import 'package:moviepedia/domain/entities/movie.dart';
 import 'package:moviepedia/presentation/providers/actors/actors_by_movie_provider.dart';
 import 'package:moviepedia/presentation/providers/favourites/favourite_movies_provider.dart';
@@ -220,6 +221,7 @@ class _TitleAndOverview extends StatelessWidget {
                 Text(movie.title, style: textStyles.titleLarge),
                 Text(movie.overview),
                 MovieRating(voteAverage: movie.voteAverage),
+                Text('Release date: ${ HumanFormats.shortDate(movie.releaseDate) }'),
               ],
             ),
           ),
