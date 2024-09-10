@@ -9,6 +9,7 @@ import 'package:moviepedia/presentation/providers/favourites/is_favourite_provid
 import 'package:moviepedia/presentation/providers/movies/movie_info_provider.dart';
 import 'package:moviepedia/presentation/widgets/actors/actors_by_movie.dart';
 import 'package:moviepedia/presentation/widgets/movies/movie_rating.dart';
+import 'package:moviepedia/presentation/widgets/movies/similiar_movies.dart';
 import 'package:moviepedia/presentation/widgets/shared/custom_gradient.dart';
 
 class MovieScreen extends ConsumerStatefulWidget {
@@ -178,6 +179,8 @@ class _MovieDetails extends StatelessWidget {
         _Genres(movie: movie),
 
         ActorsByMovie(movieId: movie.id.toString()),
+        //
+        SimilarMovies(movieId: movie.id),
       ],
     );
   }
