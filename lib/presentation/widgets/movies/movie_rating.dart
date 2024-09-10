@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:moviepedia/config/helpers/human_formats.dart';
 
 class MovieRating extends StatelessWidget {
   final double voteAverage;
@@ -19,7 +20,7 @@ class MovieRating extends StatelessWidget {
           Icon(Icons.star_half_outlined, color: Colors.yellow.shade800),
           const SizedBox(width: 3),
           Text(
-            '$voteAverage',
+            HumanFormats.number(voteAverage, 1),
             style: textStyles.bodyMedium?.copyWith(
               color: Colors.yellow.shade800
             )
