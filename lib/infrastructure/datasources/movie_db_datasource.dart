@@ -5,6 +5,7 @@ import 'package:moviepedia/domain/entities/movie.dart';
 import 'package:moviepedia/infrastructure/mappers/movie_mapper.dart';
 import 'package:moviepedia/infrastructure/models/moviedb/movie_details.dart';
 import 'package:moviepedia/infrastructure/models/moviedb/moviedb_response.dart';
+import 'package:moviepedia/infrastructure/models/moviedb/moviedb_videos.dart';
 
 class MovieDbDatasource extends MoviesDatasource {
   final dio = Dio(
@@ -105,5 +106,20 @@ class MovieDbDatasource extends MoviesDatasource {
   Future<List<Movie>> getSimilarMovies(int movieId) async {
     final response = await dio.get('/movie/$movieId/similar');
     return _jsonToMovies(response.data);
+  }
+
+  @override
+  Future<List<String>> getYoutubeVideosById(int movieId) async {
+    final response = await dio.get('/movie/$movieId/videos');
+    final movieDBVideosResponse = MovieDBVideosResponse.fromJson(response.data);
+    final youtubeIds = <String>[];
+
+    for (final video in movieDBVideosResponse.results) {
+      if (video.site == 'YouTube') {
+        youtubeIds.add(video.key);
+      }
+    }
+
+    return youtubeIds;
   }
 }
