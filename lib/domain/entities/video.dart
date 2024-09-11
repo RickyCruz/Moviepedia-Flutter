@@ -10,4 +10,15 @@ class Video {
     required this.youTubeKey,
     required this.publishedAt,
   });
+
+
+  @override
+  String toString() {
+    return '''Video(
+      id = $id,
+      name = $name,
+      youTubeKey = $youTubeKey,
+      publishedAt = $publishedAt,
+      )''';
+  }
 }
