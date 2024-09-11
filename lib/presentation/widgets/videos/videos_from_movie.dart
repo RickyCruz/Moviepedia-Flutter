@@ -86,9 +86,10 @@ class _YouTubeVideoPlayerState extends State<_YouTubeVideoPlayer> {
       initialVideoId: widget.youtubeId,
       flags: const YoutubePlayerFlags(
         showLiveFullscreenButton: false,
+        hideThumbnail: true,
         mute: false,
         autoPlay: false,
-        disableDragSeek: false,
+        disableDragSeek: true,
         loop: false,
         isLive: false,
         forceHD: false,
