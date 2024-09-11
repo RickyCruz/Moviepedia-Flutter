@@ -33,7 +33,7 @@ class HomeViewState extends ConsumerState<HomeView> {
 
     final carouselMovies = ref.watch(moviesCarouselProvider);
     final nowPlayingMovies = ref.watch(nowPlayingMoviesProvider);
-    final popularMovies = ref.watch(popularMoviesProvider);
+    // final popularMovies = ref.watch(popularMoviesProvider);
     final upcomingMovies = ref.watch(upcomingMoviesProvider);
     final topRatedMovies = ref.watch(topRatedMoviesProvider);
 
@@ -71,14 +71,14 @@ class HomeViewState extends ConsumerState<HomeView> {
                     }
                   ),
 
-                  MovieHorizontalListView(
-                    movies: popularMovies,
-                    title: 'Populares',
-                    // subTitle: 'En este mes',
-                    loadNextPage: () {
-                      ref.read(popularMoviesProvider.notifier).loadNextPage();
-                    }
-                  ),
+                  // MovieHorizontalListView(
+                  //   movies: popularMovies,
+                  //   title: 'Populares',
+                  //   // subTitle: 'En este mes',
+                  //   loadNextPage: () {
+                  //     ref.read(popularMoviesProvider.notifier).loadNextPage();
+                  //   }
+                  // ),
 
                   MovieHorizontalListView(
                     movies: topRatedMovies,

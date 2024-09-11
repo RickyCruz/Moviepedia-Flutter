@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:moviepedia/presentation/views/movies/categories_view.dart';
 import 'package:moviepedia/presentation/views/movies/favourites_view.dart';
 import 'package:moviepedia/presentation/views/movies/home_view.dart';
+import 'package:moviepedia/presentation/views/movies/popular_view.dart';
 import 'package:moviepedia/presentation/widgets/shared/custom_bottom_navigation_bar.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -15,7 +15,7 @@ class HomeScreen extends StatelessWidget {
 
   final viewRoutes = const <Widget> [
     HomeView(),
-    CategoriesView(),
+    PopularView(),
     FavouritesView(),
   ];
 
