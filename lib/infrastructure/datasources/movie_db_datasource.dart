@@ -2,7 +2,9 @@ import 'package:dio/dio.dart';
 import 'package:moviepedia/config/constants/environment.dart';
 import 'package:moviepedia/domain/datasources/movies_datasource.dart';
 import 'package:moviepedia/domain/entities/movie.dart';
+import 'package:moviepedia/domain/entities/video.dart';
 import 'package:moviepedia/infrastructure/mappers/movie_mapper.dart';
+import 'package:moviepedia/infrastructure/mappers/video_mapper.dart';
 import 'package:moviepedia/infrastructure/models/moviedb/movie_details.dart';
 import 'package:moviepedia/infrastructure/models/moviedb/moviedb_response.dart';
 import 'package:moviepedia/infrastructure/models/moviedb/moviedb_videos.dart';
@@ -109,17 +111,17 @@ class MovieDbDatasource extends MoviesDatasource {
   }
 
   @override
-  Future<List<String>> getYoutubeVideosById(int movieId) async {
+  Future<List<Video>> getYoutubeVideosById(int movieId) async {
     final response = await dio.get('/movie/$movieId/videos');
     final movieDBVideosResponse = MovieDBVideosResponse.fromJson(response.data);
-    final youtubeIds = <String>[];
+    final videos = <Video>[];
 
-    for (final video in movieDBVideosResponse.results) {
-      if (video.site == 'YouTube') {
-        youtubeIds.add(video.key);
+    for (final moviedbVideo in movieDBVideosResponse.results) {
+      if (moviedbVideo.site == 'YouTube') {
+        videos.add(VideoMapper.moviedbVideoToEntity(moviedbVideo));
       }
     }
 
-    return youtubeIds;
+    return videos;
   }
 }

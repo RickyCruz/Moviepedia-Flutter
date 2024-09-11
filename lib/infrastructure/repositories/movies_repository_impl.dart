@@ -1,5 +1,6 @@
 import 'package:moviepedia/domain/datasources/movies_datasource.dart';
 import 'package:moviepedia/domain/entities/movie.dart';
+import 'package:moviepedia/domain/entities/video.dart';
 import 'package:moviepedia/domain/repositories/movies_repository.dart';
 
 class MoviesRepositoryImpl extends MoviesRepository {
@@ -43,7 +44,7 @@ class MoviesRepositoryImpl extends MoviesRepository {
   }
 
   @override
-  Future<List<String>> getYoutubeVideosById(int movieId) {
+  Future<List<Video>> getYoutubeVideosById(int movieId) {
     return datasource.getYoutubeVideosById(movieId);
   }
 }
